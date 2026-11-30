@@ -1,5 +1,6 @@
-import React, { useState, useEffect, useRef } from "react";
-import { View, Text, TextInput, TouchableOpacity, ScrollView, Alert, SafeAreaView, useColorScheme } from "react-native";
+import { useState, useEffect, useRef } from "react";
+import { View, Text, TextInput, TouchableOpacity, ScrollView, Alert, useColorScheme, Appearance } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import Slider from "@react-native-community/slider";
 
@@ -26,6 +27,19 @@ async function get(url) {
   }
 }
 
+const Txt = ({ sub, size, bold, color, c, children }) => (
+  <Text style={{ color: color || (sub ? c.sub : c.text), fontSize: size || (sub ? 13 : 15), fontWeight: bold ? "600" : "400" }}>
+    {children}
+  </Text>
+);
+
+const Stat = ({ label, value, c }) => (
+  <View style={{ flex: 1 }}>
+    <Txt c={c} sub>{label}</Txt>
+    <Txt c={c} bold>{value}</Txt>
+  </View>
+);
+
 export default function App() {
   const system = useColorScheme();
   const [devices, setDevices] = useState([]);
@@ -40,18 +54,14 @@ export default function App() {
   const [nameDraft, setNameDraft] = useState("");
   const c = dark ? COLORS.dark : COLORS.light;
 
-  const Txt = ({ sub, size, bold, color, children }) => (
-    <Text style={{ color: color || (sub ? c.sub : c.text), fontSize: size || (sub ? 13 : 15), fontWeight: bold ? "600" : "400" }}>
-      {children}
-    </Text>
-  );
-
   const devicesRef = useRef(devices);
-  devicesRef.current = devices;
+  useEffect(() => { devicesRef.current = devices; }, [devices]);
   const totalRef = useRef(0);
   const nameOverridesRef = useRef({});
   const nameTapRef = useRef({});
   const savingNameRef = useRef(false);
+
+  useEffect(() => { Appearance.setColorScheme(dark ? "dark" : "light"); }, [dark]);
 
   useEffect(() => {
     let active = true;
@@ -121,7 +131,7 @@ export default function App() {
     const updatedNames = { ...nameOverridesRef.current, [host]: name };
     savingNameRef.current = true;
     try {
-      await AsyncStorage.setItem(DEVICE_NAME, JSON.stringify(updatedNames));
+      await AsyncStorage.setItem(DEVICE_NAMEKEY, JSON.stringify(updatedNames));
       nameOverridesRef.current = updatedNames;
       setNameOverrides(updatedNames);
       setEditingHost(null);
@@ -182,14 +192,7 @@ export default function App() {
   const shown = demoOn ? [...DEMO_DEVICES.filter((d) => !devices.some((x) => x.host === d.host)), ...devices] : devices;
   const total = shown.reduce((s, d) => s + (d.status.apower ?? 0), 0);
   const active = shown.filter((d) => (d.status.apower ?? 0) > 0).length;
-  totalRef.current = total;
-
-  const Stat = ({ label, value }) => (
-    <View style={{ flex: 1 }}>
-      <Txt sub>{label}</Txt>
-      <Txt bold>{value}</Txt>
-    </View>
-  );
+  useEffect(() => { totalRef.current = total; }, [total]);
 
   const box = { backgroundColor: c.card, borderWidth: 1, borderColor: c.border, borderRadius: 10 };
   const btn = (bg) => ({ backgroundColor: bg, paddingVertical: 8, paddingHorizontal: 14, borderRadius: 8, justifyContent: "center" });
@@ -199,18 +202,18 @@ export default function App() {
       <ScrollView contentContainerStyle={{ padding: 20 }} keyboardShouldPersistTaps="handled">
         <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
           <TouchableOpacity activeOpacity={1} onPress={onTitlePress}>
-            <Txt size={28} bold>Shelly</Txt>
+            <Txt c={c} size={28} bold>Shelly</Txt>
           </TouchableOpacity>
           <TouchableOpacity style={[box, { paddingVertical: 6, paddingHorizontal: 12 }]} onPress={() => setDark(!dark)}>
-            <Txt sub>{dark ? "Vaalea" : "Tumma"}</Txt>
+            <Txt c={c} sub>{dark ? "Vaalea" : "Tumma"}</Txt>
           </TouchableOpacity>
         </View>
 
         <View style={{ flexDirection: "row", marginBottom: 20 }}>
-          <Stat label="Yhteensä" value={`${total.toFixed(1)} W`} />
-          <Stat label="Keskiarvo" value={`${(shown.length ? total / shown.length : 0).toFixed(1)} W`} />
-          <Stat label="Huippu" value={`${maxPower.toFixed(1)} W`} />
-          <Stat label="Käytössä" value={`${active}/${shown.length}`} />
+          <Stat c={c} label="Yhteensä" value={`${total.toFixed(1)} W`} />
+          <Stat c={c} label="Keskiarvo" value={`${(shown.length ? total / shown.length : 0).toFixed(1)} W`} />
+          <Stat c={c} label="Huippu" value={`${maxPower.toFixed(1)} W`} />
+          <Stat c={c} label="Käytössä" value={`${active}/${shown.length}`} />
         </View>
 
         <View style={{ flexDirection: "row", marginBottom: 20 }}>
@@ -226,7 +229,7 @@ export default function App() {
             style={[box, { flex: 1, padding: 10, color: c.text, marginRight: 8 }]}
           />
           <TouchableOpacity style={btn(c.accent)} onPress={add}>
-            <Txt color="#FFF" bold>Lisää</Txt>
+            <Txt c={c} color="#FFF" bold>Lisää</Txt>
           </TouchableOpacity>
         </View>
 
@@ -257,11 +260,11 @@ export default function App() {
                       {deviceName}
                     </Text>
                   )}
-                  <Txt sub>{(d.status.apower ?? 0).toFixed(1)} W · {on ? "Päällä" : "Pois"}</Txt>
+                  <Txt c={c} sub>{(d.status.apower ?? 0).toFixed(1)} W · {on ? "Päällä" : "Pois"}</Txt>
                 </View>
                 {d.type === "Switch" && (
                   <TouchableOpacity style={btn(on ? c.accent : c.sub)} onPress={() => toggle(d)}>
-                    <Txt color="#FFF" bold>{on ? "Sammuta" : "Käynnistä"}</Txt>
+                    <Txt c={c} color="#FFF" bold>{on ? "Sammuta" : "Käynnistä"}</Txt>
                   </TouchableOpacity>
                 )}
               </TouchableOpacity>
@@ -269,8 +272,8 @@ export default function App() {
               {d.type === "Light" && (
                 <View style={{ marginTop: 12 }}>
                   <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
-                    <Txt sub>Kirkkaus</Txt>
-                    <Txt sub>{d.status.brightness ?? 0}%</Txt>
+                    <Txt c={c} sub>Kirkkaus</Txt>
+                    <Txt c={c} sub>{d.status.brightness ?? 0}%</Txt>
                   </View>
                   <Slider
                     minimumValue={0}
@@ -289,9 +292,9 @@ export default function App() {
 
               {open === i && (
                 <View style={{ flexDirection: "row", marginTop: 12, paddingTop: 12, borderTopWidth: 1, borderTopColor: c.border }}>
-                  <Stat label="Teho" value={`${(d.status.apower ?? 0).toFixed(1)} W`} />
-                  {d.status.voltage !== undefined && <Stat label="Jännite" value={`${d.status.voltage} V`} />}
-                  {d.status.current !== undefined && <Stat label="Virta" value={`${d.status.current.toFixed(2)} A`} />}
+                  <Stat c={c} label="Teho" value={`${(d.status.apower ?? 0).toFixed(1)} W`} />
+                  {d.status.voltage !== undefined && <Stat c={c} label="Jännite" value={`${d.status.voltage} V`} />}
+                  {d.status.current !== undefined && <Stat c={c} label="Virta" value={`${d.status.current.toFixed(2)} A`} />}
                 </View>
               )}
             </View>
