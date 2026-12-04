@@ -7,7 +7,7 @@ export default function Layout() {
     <Stack
       screenOptions={{
         headerShown: false,
-        contentStyle: { backgroundolor: dark ? "#000000" : "#F5F5F7" },
+        contentStyle: { backgroundColor: dark ? "#000000" : "#F5F5F7" },
       }}
     />
   );
