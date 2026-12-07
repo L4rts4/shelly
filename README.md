@@ -9,3 +9,4 @@ Pc ja shelly samassa verkossa
 
 25.11 Muunsin koodin react nativeksi. ja jotain muuta nypläsin. Seuraavaks koitan saada sen custom scripti jutun.
 Reverttasin koko paska ihan solmussa, korjaan kotona meni hermo
+5.12 Jaoin komponentit omiin tiedostoihin ja kommentit koodiin.
