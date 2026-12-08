@@ -1,0 +1,8 @@
+"ios": {
+  "icon": "./assets/expo.icon",
+  "bundleIdentifier": "com.l4rts4.shelly",
+  "infoPlist": {
+    "NSLocalNetworkUsageDescription": "Sovellus ohjaa Shelly-laitteita lähiverkossa.",
+    "NSAppTransportSecurity": { "NSAllowsLocalNetworking": true }
+  }
+},
