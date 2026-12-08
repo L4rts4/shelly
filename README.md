@@ -2,7 +2,7 @@
 Puhelin sovellus jolla pystyy hallita shelly laiteitta gen 2+.
 Katsoa tehot mitä käyttää, asentaa custom scriptejä.
 
-<img width="1170" height="2532" alt="Image" src="/Pictures/Image.jpg" />
+<img width="300" alt="Shelly Panel puhelimella" src="/Pictures/Image.jpg" />
 
 ## Työn alla
 Paneeliin itsessään pitäisi vielä lisätä että saa ilmoituksen kun alittaa tietyn wattimäärän esim pesukone sammuu ja saa siitä ilmoituksen.
