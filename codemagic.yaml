@@ -32,4 +32,4 @@ workflows:
           cp -r build/Build/Products/Release-iphoneos/mobile.app Payload/
           zip -r shelly-unsigned.ipa Payload
     artifacts:
-      - shelly-panel/shelly-mobile/mobile/shelly-unsigned.ipa
+      - $CM_BUILD_DIR/shelly-panel/shelly-mobile/mobile/shelly-unsigned.ipa
