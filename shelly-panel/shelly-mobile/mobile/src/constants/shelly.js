@@ -2,7 +2,7 @@
 export const DEMO_DEVICES = [
   { host: "demo-1", type: "Switch", name: "Olohuoneen valo", status: { output: true, apower: 42.3, voltage: 231, current: 0.18 } },
   { host: "demo-2", type: "Switch", name: "Pesukone", status: { output: false, apower: 0 } },
-  { host: "demo-3", type: "Light", name: "Ruokailutilan dimmeri", status: { output: true, brightness: 70, apower: 18.5 } },
+  { host: "demo-3", type: "Light", name: "Ruokailutilan dimmeri", status: { output: true, brightness: 25, apower: 17.5,  voltage: 231, current: 0.28 } },
 ];
 
 export const DEVICE_NAME_KEY = "shelly-device-names";

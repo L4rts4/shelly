@@ -1,11 +1,13 @@
 import { Text, TextInput, TouchableOpacity, View } from "react-native";
 import Slider from "@react-native-community/slider";
 import { Txt, Stat } from "./Txt";
+import { ScriptInstaller } from "./Scriptinstaller";
 
 //laitteen tiedot
 export function DeviceCard({
   c,
   device,
+  isDemo,
   deviceName,
   expanded,
   onToggleExpanded,
@@ -83,6 +85,8 @@ export function DeviceCard({
           {device.status.current !== undefined && <Stat c={c} label="Virta" value={`${device.status.current.toFixed(2)} A`} />}
         </View>
       )}
+
+      {expanded && !isDemo && <ScriptInstaller c={c} host={device.host} />}
     </View>
   );
 }
