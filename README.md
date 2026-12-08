@@ -1,6 +1,7 @@
 ## Shelly paneeli
 Puhelin sovellus jolla pystyy hallita shelly laiteitta gen 2+.
 Katsoa tehot mitä käyttää, asentaa custom scriptejä.
+(Pictures/Image.jpg)
 
 ## Työn alla
 Paneeliin itsessään pitäisi vielä lisätä että saa ilmoituksen kun alittaa tietyn wattimäärän esim pesukone sammuu ja saa siitä ilmoituksen.
