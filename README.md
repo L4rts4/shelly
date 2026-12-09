@@ -10,6 +10,9 @@ Ajastettu käynnistys, mahdollisesti pörssisähkö seuranta käynnistää sen k
 Scriptien loki seuranta
  
 ## Päiväkirja
+
+## 9.12.2026
+- Muunsin koodin .ipa tiedostoksi. Toimii puhelimella hyvin, seuraavaksi teen scripti lokin siihen. Sekä ajastetun käynnistyksen ja sammuttamisen.
  
 ### 8.12.2026
 - Lisäsin custom scriptien asennuksen.
