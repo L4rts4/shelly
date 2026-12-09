@@ -5,14 +5,12 @@ Katsoa tehot mitä käyttää, asentaa custom scriptejä.
 <img width="300" alt="Shelly Panel puhelimella" src="/Pictures/Image.jpg" />
 
 ## Työn alla
-Paneeliin itsessään pitäisi vielä lisätä että saa ilmoituksen kun alittaa tietyn wattimäärän esim pesukone sammuu ja saa siitä ilmoituksen.
-Ajastettu käynnistys, mahdollisesti pörssisähkö seuranta käynnistää sen kun hinta on tarpeeksi matala.
-Scriptien loki seuranta
+Lisätä ilmoitukset kun alittaa tietyn watti määrän. ajastetuttu käynnistys.
  
 ## Päiväkirja
 
 ## 9.12.2026
-- Muunsin koodin .ipa tiedostoksi. Toimii puhelimella hyvin, seuraavaksi teen scripti lokin siihen. Sekä ajastetun käynnistyksen ja sammuttamisen.
+- Muunsin koodin .ipa tiedostoksi. Toimii puhelimella hyvin, scriptin loki historia lisätty joka laitteella oma loki, scriptin lisäys muokkaus poisto, näkee onko scripti aktiivinen. Ui muutoksia.
  
 ### 8.12.2026
 - Lisäsin custom scriptien asennuksen.
