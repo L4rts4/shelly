@@ -6,6 +6,7 @@ import { DashboardHeader } from "../components/shelly/DashboardHeader";
 import { DeviceCard } from "../components/shelly/DeviceCard";
 import { PowerSummary } from "../components/shelly/PowerSummary";
 import { COLORS, DEMO_DEVICES } from "../constants/shelly";
+import { useDeviceHistory } from "../hooks/use-device-history";
 import { useDeviceNames } from "../hooks/use-device-names";
 import { useShellyDevices } from "../hooks/use-shelly-devices";
 
@@ -14,6 +15,8 @@ export default function App() {
   const [demoOn, setDemoOn] = useState(false);
   const [clicks, setClicks] = useState(0);
   const [open, setOpen] = useState(null);
+  const [menuHost, setMenuHost] = useState(null);
+  const [activePanel, setActivePanel] = useState(null);
   const [dark, setDark] = useState(system === "dark");
   const {
     devices,
@@ -35,6 +38,8 @@ export default function App() {
     saveName,
   } = useDeviceNames();
   const c = dark ? COLORS.dark : COLORS.light;
+  const shown = demoOn ? [...DEMO_DEVICES.filter((device) => !devices.some((item) => item.host === device.host)), ...devices] : devices;
+  const { historyByHost, addHistory } = useDeviceHistory(shown);
 
   useEffect(() => { Appearance.setColorScheme(dark ? "dark" : "light"); }, [dark]);
 
@@ -47,7 +52,6 @@ export default function App() {
     }
   }
 
-  const shown = demoOn ? [...DEMO_DEVICES.filter((device) => !devices.some((item) => item.host === device.host)), ...devices] : devices;
   const total = shown.reduce((sum, device) => sum + (device.status.apower ?? 0), 0);
   const active = shown.filter((device) => (device.status.apower ?? 0) > 0).length;
 
@@ -77,12 +81,43 @@ export default function App() {
             key={device.host}
             c={c}
             device={device}
+            isDemo={device.host.startsWith("demo")}
             deviceName={nameOverrides[device.host] ?? device.name}
-            expanded={open === index}
+            expanded={open === index || device.status.output === true || (device.status.apower ?? 0) > 0}
             onToggleExpanded={() => setOpen(open === index ? null : index)}
-            onToggle={() => toggle(device)}
+            menuOpen={menuHost === device.host}
+            onToggleMenu={() => {
+              if (menuHost === device.host) {
+                setMenuHost(null);
+                setActivePanel(null);
+              } else {
+                setMenuHost(device.host);
+                setActivePanel(null);
+              }
+            }}
+            activePanel={activePanel?.host === device.host ? activePanel.section : null}
+            onSelectPanel={(section) => {
+              setActivePanel((current) => (
+                current?.host === device.host && current.section === section
+                  ? null
+                  : { host: device.host, section }
+              ));
+            }}
+            onCloseMenu={() => {
+              setMenuHost(null);
+              setActivePanel(null);
+            }}
+            onToggle={() => {
+              toggle(device);
+              addHistory(device.host, `Ohjauspyyntö: ${device.status.output ? "pois" : "päälle"}`);
+            }}
             onUpdate={(changes) => update(device.host, changes)}
-            onSendBrightness={(value) => sendBrightness(device, value)}
+            onSendBrightness={(value) => {
+              sendBrightness(device, value);
+              addHistory(device.host, `Kirkkaus: ${Math.round(value)} %`);
+            }}
+            history={historyByHost[device.host] ?? []}
+            onLog={(message) => addHistory(device.host, message)}
             editing={editingHost === device.host}
             nameDraft={nameDraft}
             onChangeName={setNameDraft}
