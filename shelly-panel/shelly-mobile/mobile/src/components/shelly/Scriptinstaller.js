@@ -331,11 +331,6 @@ export function CurrentScripts({ c, host, onEditScript }) {
           style={{ position: "absolute", top: 0, right: 0, bottom: 0, left: 0, zIndex: 1, elevation: 1 }}
         />
       )}
-            onSendBrightness={(value) => {
-              sendBrightness(device, value);
-              addHistory(device.host, `Kirkkaus: ${Math.round(value)} %`);
-            }}
-            history={historyByHost[device.host] ?? []}
-            onLog={(message) => addHistory(device.host, message)}    </View>
+    </View>
   );
 }
